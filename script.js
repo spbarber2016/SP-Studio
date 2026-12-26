@@ -27,7 +27,8 @@ const APPS_DATA = [
     accent: "blue",
     platformType: "windows",
     fileExt: ".exe",
-    defaultVersion: "v1.1.3",
+    defaultVersion: "v1.1.4", downloadUrl: "https://github.com/spbarber2016/SP-Studio/releases/download/v1.1.4/SP_Dub_Video_Translator_Setup_v1.1.4.exe",
+
     github: {
       owner: SITE_CONFIG.githubDefaultOwner,
       repo: "SP-Studio", // <-- ប្ដូរឈ្មោះ Repo របស់ SP Studio នៅទីនេះ
