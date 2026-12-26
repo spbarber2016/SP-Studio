@@ -196,8 +196,10 @@ function renderAppsGrid() {
     const isTeal = app.accent === "teal";
     const cached = githubReleaseCache.get(app.id);
     const versionText = cached?.version || app.defaultVersion;
-
     const downloadHref = app.downloadUrl || cached?.downloadUrl || getDefaultReleaseUrl(app);
+    const releaseHref = cached?.releaseUrl || getAllReleasesUrl(app);
+
+
 
     let countText = t("apps.loading");
     if (cached) {
