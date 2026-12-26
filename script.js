@@ -167,16 +167,11 @@ function t(key) {
 function getPlatformIconSvg(platformType) {
   if (platformType === "android") {
     return `<img src="SPmusicflow.png" alt="SP-MusicFlow" style="width:100%; height:100%; border-radius:14px; object-fit:cover;" />`;
-
   }
-  return `
-    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-      <rect x="2" y="3" width="20" height="14" rx="2.5" />
-      <polygon points="10 7.5 15 10 10 12.5 10 7.5" fill="currentColor" stroke="none" />
-      <line x1="8" y1="21" x2="16" y2="21" />
-      <line x1="12" y1="17" x2="12" y2="21" />
-    </svg>`;
+  return `<img src="SPdub.png" alt="SP Dub-Video translator" style="width:100%; height:100%; border-radius:14px; object-fit:cover;" />`;
 }
+
+
 
 
 
@@ -193,14 +188,16 @@ function getAllReleasesUrl(app) {
 ========================================================= */
 function renderAppsGrid() {
   const grid = document.getElementById("appsGrid");
+
+
   if (!grid) return;
 
   grid.innerHTML = APPS_DATA.map((app) => {
     const isTeal = app.accent === "teal";
     const cached = githubReleaseCache.get(app.id);
     const versionText = cached?.version || app.defaultVersion;
-    const downloadHref = cached?.downloadUrl || getDefaultReleaseUrl(app);
-    const releaseHref = cached?.releaseUrl || getAllReleasesUrl(app);
+
+    const downloadHref = app.downloadUrl || cached?.downloadUrl || getDefaultReleaseUrl(app);
 
     let countText = t("apps.loading");
     if (cached) {
