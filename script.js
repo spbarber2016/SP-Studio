@@ -33,8 +33,8 @@ const APPS_DATA = [
       repo: "SP-Studio", // <-- ប្ដូរឈ្មោះ Repo របស់ SP Studio នៅទីនេះ
     },
     name: {
-      km: "SP Studio v1.1.3",
-      en: "SP Studio v1.1.3",
+      km: "SP Dub-Video translator",
+      en: "SP Dub-Video translator",
     },
     platformLabel: {
       km: "Windows (.exe)",
@@ -57,9 +57,10 @@ const APPS_DATA = [
       ],
     },
     downloadLabel: {
-      km: "ទាញយក SP Studio (.exe)",
-      en: "Download SP Studio (.exe)",
+      km: "ទាញយក SP Dub-Video translator (.exe)",
+      en: "Download SP Dub-Video translator (.exe)",
     },
+
   },
   {
     id: "sp-musicflow",
@@ -164,12 +165,8 @@ function t(key) {
 
 function getPlatformIconSvg(platformType) {
   if (platformType === "android") {
-    return `
-      <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <path d="M9 18V5l12-2v13" />
-        <circle cx="6" cy="18" r="3" />
-        <circle cx="18" cy="16" r="3" />
-      </svg>`;
+    return `<img src="SPmusicflow.png" alt="SP-MusicFlow" style="width:100%; height:100%; border-radius:14px; object-fit:cover;" />`;
+
   }
   return `
     <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -179,6 +176,8 @@ function getPlatformIconSvg(platformType) {
       <line x1="12" y1="17" x2="12" y2="21" />
     </svg>`;
 }
+
+
 
 function getDefaultReleaseUrl(app) {
   return `https://github.com/${app.github.owner}/${app.github.repo}/releases/latest`;
