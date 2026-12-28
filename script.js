@@ -69,7 +69,7 @@ const APPS_DATA = [
     platformType: "spdub-apk",
     fileExt: ".apk",
     defaultVersion: "v1.0.2",
-    downloadUrl: "https://github.com/spbarber2016/SP-Studio/releases/download/v1.0.2/SoPhornStudio-v2.1.3-Debug.apk",
+    downloadUrl: "https://github.com/spbarber2016/SP-Studio/releases/download/v1.0.2/SP.Dub-Video.translator.v1.0.2",
     github: {
       owner: SITE_CONFIG.githubDefaultOwner,
       repo: "SP-Studio",
