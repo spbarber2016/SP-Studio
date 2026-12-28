@@ -64,6 +64,46 @@ const APPS_DATA = [
 
   },
   {
+    id: "sp-dub-android",
+    accent: "blue",
+    platformType: "spdub-apk",
+    fileExt: ".apk",
+    defaultVersion: "v1.0.2",
+    downloadUrl: "https://github.com/spbarber2016/SP-Studio/releases/download/v1.0.2/SoPhornStudio-v2.1.3-Debug.apk",
+    github: {
+      owner: SITE_CONFIG.githubDefaultOwner,
+      repo: "SP-Studio",
+    },
+    name: {
+      km: "SP Dub-Video translator (Android)",
+      en: "SP Dub-Video translator (Android)",
+    },
+    platformLabel: {
+      km: "Android (APK)",
+      en: "Android (APK)",
+    },
+    description: {
+      km: "កម្មវិធីបកប្រែ និងបញ្ចូលសំឡេងវីដេអូ AI លើទូរស័ព្ទ Android — ដំណើរការលឿន ងាយស្រួលប្រើ និងគ្មានពាណិជ្ជកម្មរំខាន។",
+      en: "AI-powered video dubbing and translation app for Android — fast, intuitive, and completely ad-free.",
+    },
+    features: {
+      km: [
+        "បកប្រែ និងបញ្ចូលសំឡេងវីដេអូ AI ផ្ទាល់លើទូរស័ព្ទ",
+        "គ្មានពាណិជ្ជកម្មរំខាន (100% Ad-Free)",
+        "ដំឡើងងាយស្រួលតាមឯកសារ APK ផ្ទាល់",
+      ],
+      en: [
+        "AI video translation & dubbing right on your phone",
+        "100% Ad-Free experience",
+        "Quick direct APK installation",
+      ],
+    },
+    downloadLabel: {
+      km: "ទាញយក SP Dub-Video translator (APK)",
+      en: "Download SP Dub-Video translator (APK)",
+    },
+  },
+  {
     id: "sp-musicflow",
     accent: "teal",
     platformType: "android",
@@ -168,6 +208,9 @@ function getPlatformIconSvg(platformType) {
   if (platformType === "android") {
     return `<img src="SPmusicflow.png" alt="SP-MusicFlow" style="width:100%; height:100%; border-radius:14px; object-fit:cover;" />`;
   }
+  if (platformType === "spdub-apk") {
+    return `<img src="SPdub-apk.png" alt="SP Dub-Video translator (Android)" style="width:100%; height:100%; border-radius:14px; object-fit:cover;" />`;
+  }
   return `<img src="SPdub.png" alt="SP Dub-Video translator" style="width:100%; height:100%; border-radius:14px; object-fit:cover;" />`;
 }
 
@@ -195,7 +238,7 @@ function renderAppsGrid() {
   grid.innerHTML = APPS_DATA.map((app) => {
     const isTeal = app.accent === "teal";
     const cached = githubReleaseCache.get(app.id);
-    const versionText = cached?.version || app.defaultVersion;
+    const versionText = app.defaultVersion;
     const downloadHref = app.downloadUrl || cached?.downloadUrl || getDefaultReleaseUrl(app);
     const releaseHref = cached?.releaseUrl || getAllReleasesUrl(app);
 
@@ -358,12 +401,13 @@ function updateAppCardFromCache(app) {
     }
   }
 
-  if (versionEl && cached.version) {
-    versionEl.textContent = cached.version;
+  if (versionEl) {
+    versionEl.textContent = app.defaultVersion;
   }
 
-  if (downloadBtn && cached.downloadUrl) {
-    downloadBtn.href = cached.downloadUrl;
+  const resolvedDownloadUrl = app.downloadUrl || cached.downloadUrl;
+  if (downloadBtn && resolvedDownloadUrl) {
+    downloadBtn.href = resolvedDownloadUrl;
   }
 }
 
